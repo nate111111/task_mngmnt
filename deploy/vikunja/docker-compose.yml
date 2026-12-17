@@ -1,0 +1,18 @@
+# Vikunja with SQLite. Check against the current official docs before use.
+# Before first start: set VIKUNJA_SERVICE_JWTSECRET to a long random value
+# (for example: openssl rand -hex 32) and run: mkdir -p files db && chown 1000:1000 files db
+services:
+  vikunja:
+    image: vikunja/vikunja:latest   # pin an exact version in the bundle
+    environment:
+      VIKUNJA_SERVICE_PUBLICURL: http://localhost:3456
+      VIKUNJA_SERVICE_JWTSECRET: change-me-to-a-long-random-value
+      VIKUNJA_DATABASE_TYPE: sqlite
+      VIKUNJA_DATABASE_PATH: /db/vikunja.db
+    ports:
+      - "3456:3456"
+    volumes:
+      - ./files:/app/vikunja/files
+      - ./db:/db
+    user: "1000:1000"
+    restart: unless-stopped
