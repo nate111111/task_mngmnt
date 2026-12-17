@@ -28,6 +28,21 @@ echo "== Copy this repo's skills into ~/.claude/skills"
 mkdir -p "$HOME/.claude/skills"
 cp -r skills/* "$HOME/.claude/skills/"
 
+echo "== Copy vendored third-party skills (pure skills only)"
+TP=third_party_skills
+# Obsidian Tasks syntax skill
+[ -d $TP/zpankz-obsidian-skills/tasks ] && cp -r $TP/zpankz-obsidian-skills/tasks "$HOME/.claude/skills/obsidian-tasks"
+# ballred PKM skills, EXCEPT push (git push) and upgrade (fetches updates) which do not fit a closed network
+for d in $TP/ballred-obsidian-claude-pkm/skills/*/; do
+  n="$(basename "$d")"; case "$n" in push|upgrade) continue;; esac
+  cp -r "$d" "$HOME/.claude/skills/pkm-$n"
+done
+# talent-factory skills that work on a vault (wiki-* and today need extra setup; copy only these)
+for n in tasknotes weekly-review ideas; do
+  [ -d $TP/talent-factory-obsidian/obsidian/skills/$n ] && cp -r $TP/talent-factory-obsidian/obsidian/skills/$n "$HOME/.claude/skills/tf-$n"
+done
+echo "NOT auto-installed: skaji18-task-tracker (plugin with a SessionStart hook that runs scripts) and the rest of talent-factory-obsidian. Read them, then load as local plugins if you want them."
+
 echo
 echo "Done. Next:"
 echo "  1. cd deploy/vikunja and edit docker-compose.yml (set the JWT secret), then: docker compose up -d"

@@ -31,20 +31,16 @@ echo "== npm packages"
 NPM_PKGS=(@anthropic-ai/claude-code vikunja-mcp)
 ( cd "$OUT/npm" && for p in "${NPM_PKGS[@]}"; do npm pack "$p" || echo "WARN: npm pack $p failed"; done )
 
-echo "== Third-party skill repos (read before use)"
+echo "== Third-party repos cloned for reading (MCP servers and the unlicensed starter kit)"
 REPOS=(
   https://github.com/ArtemXTech/claude-code-obsidian-starter
-  https://github.com/zpankz/obsidian-skills
-  https://github.com/skaji18/claude-plugins
-  https://github.com/ballred/obsidian-claude-pkm
-  https://github.com/talent-factory/claude-plugins
   https://github.com/aimbitgmbh/vikunja-mcp
   https://github.com/alondmnt/joplin-mcp
   https://github.com/igorolv/mail-mcp-server
   https://github.com/r-rohit/outlook-mcp-readonly
 )
 for r in "${REPOS[@]}"; do
-  name="$(basename "$r")"
+  name="$(echo "$r" | sed -E 's#https://github.com/##; s#/#-#')"
   git clone --depth 1 "$r" "$OUT/third_party/$name" || echo "WARN: clone failed: $r"
   ( cd "$OUT/third_party/$name" 2>/dev/null && echo "$r $(git rev-parse HEAD)" >> "$OUT/third_party/COMMITS.txt" ) || true
   rm -rf "$OUT/third_party/$name/.git"
@@ -52,6 +48,7 @@ done
 
 echo "== Repo files"
 cp -r "$REPO_DIR/skills/." "$OUT/skills/"
+mkdir -p "$OUT/third_party_skills" && cp -r "$REPO_DIR/third_party_skills/." "$OUT/third_party_skills/"
 cp -r "$REPO_DIR/deploy/." "$OUT/deploy/"
 cp -r "$REPO_DIR/config/." "$OUT/config/"
 cp -r "$REPO_DIR/docs/." "$OUT/docs/"

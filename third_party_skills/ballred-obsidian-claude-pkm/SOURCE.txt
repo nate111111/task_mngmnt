@@ -1,0 +1,2 @@
+https://github.com/ballred/obsidian-claude-pkm
+commit ef1e4da2f30789334aa08c756f66913570f937a5

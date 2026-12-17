@@ -1,0 +1,2 @@
+https://github.com/zpankz/obsidian-skills
+commit 05d157bdb47ae98d4cf703c1b743ea5ce4781b48

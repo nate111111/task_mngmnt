@@ -25,19 +25,20 @@ Packaging: `joplin-mcp` is on PyPI and `vikunja-mcp` is on npm, so the bundle sc
 
 All connectors above are small community projects. None has been audited. Read the source and pin the version before use.
 
-## Catalog: third-party Claude Code skills for Obsidian
+## Third-party skills (vendored in `third_party_skills/`)
 
-These are NOT copied into this repo (licenses not checked). `scripts/bundle-online.sh` clones them into the bundle so you can read them before use. Obsidian itself is not open source.
+These four are MIT-licensed, so they are copied in with their LICENSE file and a SOURCE.txt (URL and commit). Obsidian itself is not open source.
 
-| Skill or plugin | What it does | Source |
+| Folder | What it does | Notes |
 |---|---|---|
-| claude-code-obsidian-starter (ArtemXTech) | query, tasknotes and review skills for an Obsidian vault | https://github.com/ArtemXTech/claude-code-obsidian-starter |
-| obsidian-skills (zpankz), tasks skill | Writes valid syntax for the Obsidian Tasks plugin | https://github.com/zpankz/obsidian-skills |
-| claude-plugins (skaji18), task-tracker | Markdown tasks with inbox and done folders | https://github.com/skaji18/claude-plugins |
-| obsidian-claude-pkm (ballred) | Daily, weekly and goal skills | https://github.com/ballred/obsidian-claude-pkm |
-| claude-plugins (talent-factory), obsidian plugin | TaskNotes API tasks, daily briefings, weekly reviews | https://github.com/talent-factory/claude-plugins |
+| `zpankz-obsidian-skills/tasks` | Writes valid syntax for the Obsidian Tasks plugin | Installed as `obsidian-tasks` |
+| `ballred-obsidian-claude-pkm/skills` | 13 vault skills: daily, weekly, monthly, review, goal-tracking, project, search and more | Installed as `pkm-*`, except `push` and `upgrade` (git push and self-update do not fit a closed network) |
+| `talent-factory-obsidian/obsidian` | TaskNotes API tasks, daily briefings, weekly review, wiki skills | Installer copies only `tasknotes`, `weekly-review`, `ideas` as `tf-*`. The `today` skill is built around Gmail and Plane. Its scripts talk only to localhost |
+| `skaji18-task-tracker/task-tracker` | Markdown tasks with inbox and done folders, daily log, add/done/list/delete commands | A plugin with a SessionStart hook that runs a script. Not auto-installed. Read `hooks/` and `scripts/` first |
 
-Obsidian plugins you may also want, installed by copying their folder into `<vault>/.obsidian/plugins/`: Tasks, TaskNotes.
+NOT included: the ArtemXTech `claude-code-obsidian-starter` (query, tasknotes and review skills). I found no license file in it, so I did not copy it. `scripts/bundle-online.sh` still clones it into the bundle for you to read, and you decide whether to use it.
+
+Obsidian plugins these skills expect (Tasks, TaskNotes) are installed by copying their folder into `<vault>/.obsidian/plugins/`.
 
 ## Skills in this repo
 

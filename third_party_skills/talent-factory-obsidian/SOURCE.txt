@@ -1,0 +1,2 @@
+https://github.com/talent-factory/claude-plugins
+commit 9263cf60b62462b072a7129d1825c3fc7f7c4672

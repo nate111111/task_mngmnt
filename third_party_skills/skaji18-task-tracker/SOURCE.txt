@@ -1,0 +1,2 @@
+https://github.com/skaji18/claude-plugins
+commit 640c63b53985f5a80e2ca39f64e40afa18aec959
