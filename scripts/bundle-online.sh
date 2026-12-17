@@ -14,10 +14,14 @@ PY_VERSION="${PY_VERSION:-3.12}"
 
 echo "== Docker images"
 IMAGES=(vikunja/vikunja:latest)   # pin exact tags for reproducible bundles
-for img in "${IMAGES[@]}"; do
-  docker pull "$img"
-  docker save "$img" -o "$OUT/images/$(echo "$img" | tr '/:' '__').tar"
-done
+if [ "${SKIP_DOCKER:-0}" = "1" ]; then
+  echo "SKIP_DOCKER=1: skipping images"
+else
+  for img in "${IMAGES[@]}"; do
+    docker pull "$img"
+    docker save "$img" -o "$OUT/images/$(echo "$img" | tr '/:' '__').tar"
+  done
+fi
 
 echo "== Python wheels (connectors)"
 PY_PKGS=(joplin-mcp)   # outlook-mcp-readonly is NOT on PyPI: it is cloned below, build its wheels yourself
@@ -28,8 +32,12 @@ for p in "${PY_PKGS[@]}"; do
 done
 
 echo "== npm packages"
-NPM_PKGS=(@anthropic-ai/claude-code vikunja-mcp)
-( cd "$OUT/npm" && for p in "${NPM_PKGS[@]}"; do npm pack "$p" || echo "WARN: npm pack $p failed"; done )
+# Claude Code ships its native binary through per-platform optional dependencies, so a plain
+# "npm pack" is not enough. Install for the target platform into a folder and carry that folder.
+NPM_OS="${NPM_OS:-win32}"; NPM_CPU="${NPM_CPU:-x64}"
+mkdir -p "$OUT/npm/claude-code-install"
+( cd "$OUT/npm/claude-code-install" && npm init -y >/dev/null && npm install --os="$NPM_OS" --cpu="$NPM_CPU" @anthropic-ai/claude-code vikunja-mcp ) \
+  || echo "WARN: npm install for $NPM_OS/$NPM_CPU failed"
 
 echo "== Third-party repos cloned for reading (MCP servers and the unlicensed starter kit)"
 REPOS=(
